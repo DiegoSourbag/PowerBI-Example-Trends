@@ -1,0 +1,26 @@
+model Model
+	culture: nl-NL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-NL
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["measure","GroupedData","Calendar","Period table"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_37454a81-545d-47c9-9fe4-0a96ca1fb77c
+ref table Environment
+ref table measure
+ref table Calendar
+ref table 'Period table'
+ref table LocalDateTable_dcfee5b8-8bd2-4d4b-882d-04b88c3b7719
+ref table LocalDateTable_29bf07df-c495-4df4-8747-6862f46095a2
+ref table LocalDateTable_f400709c-62c6-402d-8969-1019f9af84fb
+ref table GroupedData
+
+ref cultureInfo nl-NL
+

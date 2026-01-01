@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Trend analysis report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b721c739-c5d7-4ebf-b3d7-571237918ff0"
+  }
+}

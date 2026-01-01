@@ -1,0 +1,40 @@
+table 'Period table'
+	lineageTag: c94291f8-b3ac-4c89-871f-333c889ead16
+
+	column YearMonthNumber
+		dataType: string
+		lineageTag: 9abb92b2-a2da-4d63-b6c3-de1eccce2ff2
+		summarizeBy: none
+		sourceColumn: YearMonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 72293e40-d2c4-4b67-949a-bade7c4f7dbc
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Period table' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"60f90587-81da-4ac9-9ec5-e75a2c1a80fd" = Workspaces{[workspaceId="60f90587-81da-4ac9-9ec5-e75a2c1a80fd"]}[Data],
+				    #"cbb0630a-d50d-4c16-8c67-7159633317da" = #"60f90587-81da-4ac9-9ec5-e75a2c1a80fd"{[dataflowId="cbb0630a-d50d-4c16-8c67-7159633317da"]}[Data],
+				    Calendar_ = #"cbb0630a-d50d-4c16-8c67-7159633317da"{[entity="Calendar",version=""]}[Data],
+				    #"Grouped Rows" = Table.Group(Calendar_, {"YearMonthNumber", "Year"}, {{"Rows", each _, type table [DateTime=nullable datetime, Date=nullable date, DateAsInteger=nullable text, Year=nullable number, MonthNumber=nullable number, YearMonth=nullable text, MonthNameShort=nullable text, MonthNameLong=nullable text, DayOfWeekNumber=nullable number, DayOfWeek=nullable text, DayOfWeekShort=nullable text, Quarter=nullable text, YearQuarter=nullable text, Weeknumber=nullable number, Today=nullable date, #"History Y/N"=nullable text, EndOfMonth=nullable logical, StartOfMonth=nullable logical, Year Index=nullable number, DateIndex=nullable number, YearMonthNumber=nullable number, MonthIndex=nullable number, #"Weekend Y/N"=nullable logical, #"YearMonthNumber(Today)"=nullable number, Holiday=nullable text, #"Holiday Y/N"=nullable logical, #"Workingday Y/N"=nullable logical, YearWeek=nullable text, Week Index=nullable number]}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Grouped Rows",{"Rows"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Columns", {"YearMonthNumber"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Duplicates",{{"YearMonthNumber", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,316 @@
+table Calendar
+	lineageTag: 7170ef31-4715-46b5-8b26-69b103771934
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: b0e9a064-727b-448f-ba15-8efcbbc743cf
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNameLong
+		dataType: string
+		lineageTag: 642e5536-25f7-4b9d-ad17-5cd156a36b09
+		summarizeBy: none
+		sourceColumn: MonthNameLong
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: b7a09412-1c36-43e4-aa76-3db1bc24504f
+		summarizeBy: none
+		sourceColumn: YearMonthNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f56509b-6bc2-43e8-afbd-5e7e57bc1068
+		summarizeBy: none
+		sourceColumn: DateTime
+
+		variation Variation
+			isDefault
+			relationship: 233d3c35-e060-4f48-a919-e68ac5767b9b
+			defaultHierarchy: LocalDateTable_dcfee5b8-8bd2-4d4b-882d-04b88c3b7719.Datumhiërarchie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ac9d124e-763c-4162-93a3-d4b1ced7c270
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: f1e96346-c59a-40d5-8c6b-d8b2ac7a96f3
+			defaultHierarchy: LocalDateTable_29bf07df-c495-4df4-8747-6862f46095a2.Datumhiërarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateAsInteger
+		dataType: string
+		lineageTag: b86c0623-bb33-4f8b-8a3f-ab7a60e046ab
+		summarizeBy: none
+		sourceColumn: DateAsInteger
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: feab9cb0-97f8-46f7-aacd-59a4dd6d305c
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: 1b55d3eb-9fef-4cc7-a3e1-3c75f929c2c2
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNameShort
+		dataType: string
+		lineageTag: 7ab861fa-7694-41eb-8756-f37a02802f12
+		summarizeBy: none
+		sourceColumn: MonthNameShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 16938e02-e162-461d-bb81-b9fd97a6f509
+		summarizeBy: sum
+		sourceColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: 3e70e7d2-272a-4d0c-9611-928bfd44fde0
+		summarizeBy: none
+		sourceColumn: DayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekShort
+		dataType: string
+		lineageTag: b9c33c5a-4d2a-4dcd-81e1-884134c95de2
+		summarizeBy: none
+		sourceColumn: DayOfWeekShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 04a346b3-1526-44a4-87e5-6b1e1ac2554e
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarter
+		dataType: string
+		lineageTag: 4ae1e772-079f-4b01-bee0-f27579d2331e
+		summarizeBy: none
+		sourceColumn: YearQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weeknumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 2eebb1f9-dfd8-4861-a00b-4a8ff38b222d
+		summarizeBy: sum
+		sourceColumn: Weeknumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Today
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0f0718ef-bab2-4ae1-9d77-e1183414a91c
+		summarizeBy: none
+		sourceColumn: Today
+
+		variation Variation
+			isDefault
+			relationship: 8d5d3106-4c0c-4426-ab1b-419afa851d25
+			defaultHierarchy: LocalDateTable_f400709c-62c6-402d-8969-1019f9af84fb.Datumhiërarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'History Y/N'
+		dataType: string
+		lineageTag: 8cb5eb7b-3019-43f2-bc83-13d00032d952
+		summarizeBy: none
+		sourceColumn: History Y/N
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndOfMonth
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 62ae49e8-6b74-4655-b020-9bd7a99b59d1
+		summarizeBy: none
+		sourceColumn: EndOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartOfMonth
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 266a0c9d-2f17-4664-bb1c-88ae9aac3fc6
+		summarizeBy: none
+		sourceColumn: StartOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Index'
+		dataType: int64
+		formatString: 0
+		lineageTag: dbe2428c-6822-44d5-a13d-622e9e6bc37b
+		summarizeBy: sum
+		sourceColumn: Year Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateIndex
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f230648-32ec-4f4e-a6ea-b08a177e1b44
+		summarizeBy: sum
+		sourceColumn: DateIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthIndex
+		dataType: int64
+		formatString: 0
+		lineageTag: 045d4af1-1a3c-472c-ab89-ad8b56a087bd
+		summarizeBy: sum
+		sourceColumn: MonthIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekend Y/N'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 173c5e69-c0ed-4f60-bf76-5ab153c64cbc
+		summarizeBy: none
+		sourceColumn: Weekend Y/N
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthNumber(Today)
+		dataType: int64
+		formatString: 0
+		lineageTag: 402917fd-1319-43dc-a74b-cc4208e9f33c
+		summarizeBy: sum
+		sourceColumn: YearMonthNumber(Today)
+
+		annotation SummarizationSetBy = Automatic
+
+	column Holiday
+		dataType: string
+		lineageTag: eb3dd8e2-7d51-4930-8f7d-32d46f57650b
+		summarizeBy: none
+		sourceColumn: Holiday
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Holiday Y/N'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 03098c52-d477-4890-be75-ab492b8a8544
+		summarizeBy: none
+		sourceColumn: Holiday Y/N
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Workingday Y/N'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e31d25c9-cad2-4306-9549-f92b551b4985
+		summarizeBy: none
+		sourceColumn: Workingday Y/N
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearWeek
+		dataType: string
+		lineageTag: 0b324842-7ef7-4426-985a-5039f6390180
+		summarizeBy: none
+		sourceColumn: YearWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Index'
+		dataType: int64
+		formatString: 0
+		lineageTag: 39f8801c-f416-4ead-8856-0877a27ff6f6
+		summarizeBy: sum
+		sourceColumn: Week Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column Last12Months
+		dataType: string
+		lineageTag: ca1aee99-30f9-4bec-9e43-51007d071594
+		summarizeBy: none
+		sourceColumn: Last12Months
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekPeriode
+		dataType: string
+		lineageTag: 756b0742-75fa-4de5-a2ff-0ab59e35233c
+		summarizeBy: none
+		sourceColumn: WeekPeriode
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaandPeriode
+		dataType: string
+		lineageTag: 35b30d11-2bf4-4261-805b-7617b2ae8895
+		summarizeBy: none
+		sourceColumn: MaandPeriode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"60f90587-81da-4ac9-9ec5-e75a2c1a80fd" = Workspaces{[workspaceId="60f90587-81da-4ac9-9ec5-e75a2c1a80fd"]}[Data],
+				    #"cbb0630a-d50d-4c16-8c67-7159633317da" = #"60f90587-81da-4ac9-9ec5-e75a2c1a80fd"{[dataflowId="cbb0630a-d50d-4c16-8c67-7159633317da"]}[Data],
+				    Calendar_ = #"cbb0630a-d50d-4c16-8c67-7159633317da"{[entity="Calendar",version=""]}[Data]
+				in
+				    Calendar_
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

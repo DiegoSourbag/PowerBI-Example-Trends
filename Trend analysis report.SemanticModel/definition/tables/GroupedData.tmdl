@@ -1,0 +1,184 @@
+table GroupedData
+	excludeFromModelRefresh
+	lineageTag: c11db934-ba78-46af-9fde-1ae88bf74a91
+
+	column environment
+		dataType: string
+		lineageTag: 04fa98c9-589b-477f-9211-d920b38383d2
+		summarizeBy: none
+		sourceColumn: environment
+
+		annotation SummarizationSetBy = Automatic
+
+	column sourceName
+		dataType: string
+		lineageTag: 8748b823-8b72-4cfd-be7f-3b40d79dd481
+		summarizeBy: none
+		sourceColumn: sourceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column method
+		dataType: string
+		lineageTag: 0b759ee1-b7d2-4d2f-be7a-86d4b3a0d527
+		summarizeBy: none
+		sourceColumn: method
+
+		annotation SummarizationSetBy = Automatic
+
+	column metricsUOM
+		dataType: string
+		lineageTag: 8cfb4704-cdaa-4e30-b23a-d716f8bd0f47
+		summarizeBy: none
+		sourceColumn: metricsUOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column metricsPeriod
+		dataType: string
+		lineageTag: 56eba334-1c1e-4243-b65b-b563f52e74d5
+		summarizeBy: none
+		sourceColumn: metricsPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerName
+		dataType: string
+		lineageTag: 7eba1c66-fa91-40e3-9350-c0542767537c
+		summarizeBy: none
+		sourceColumn: customerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column productUOM
+		dataType: string
+		lineageTag: c413e842-6dee-4f5e-83ee-44d28bc4d353
+		summarizeBy: none
+		sourceColumn: productUOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUMvalue
+		dataType: int64
+		formatString: 0.00
+		lineageTag: 0823ce49-8f25-484c-996c-2b484a0fe8e0
+		summarizeBy: sum
+		sourceColumn: SUMvalue
+
+		annotation SummarizationSetBy = Automatic
+
+	column AVGvalue
+		dataType: int64
+		formatString: 0.00
+		lineageTag: c5335461-2db0-4db8-9494-7cd54a620058
+		summarizeBy: sum
+		sourceColumn: AVGvalue
+
+		annotation SummarizationSetBy = Automatic
+
+	column MAXvalue
+		dataType: int64
+		formatString: 0.00
+		lineageTag: dd2be1dc-6071-44b2-b346-42c06ca47105
+		summarizeBy: sum
+		sourceColumn: MAXvalue
+
+		annotation SummarizationSetBy = Automatic
+
+	column productCode
+		dataType: string
+		lineageTag: 70939875-da7a-4d1a-9e94-cebb47f3630e
+		summarizeBy: none
+		sourceColumn: productCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column metricsValue
+		dataType: int64
+		formatString: 0.00
+		lineageTag: b42c74d7-09eb-4cfb-a1f2-c86cffb5bff1
+		summarizeBy: sum
+		sourceColumn: metricsValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column MINvalue
+		dataType: int64
+		formatString: 0.00
+		lineageTag: 2ea4ac8d-d5f1-42da-bb62-4f5d9c083097
+		summarizeBy: sum
+		sourceColumn: MINvalue
+
+		annotation SummarizationSetBy = Automatic
+
+	column contractName
+		dataType: string
+		lineageTag: bc8dfddb-32e3-4e2c-b8ac-560b947091b9
+		summarizeBy: none
+		sourceColumn: contractName
+
+		annotation SummarizationSetBy = Automatic
+
+	column customerIdEnv
+		dataType: string
+		lineageTag: db0671d0-fac0-4834-baa8-250ea183a74c
+		summarizeBy: none
+		sourceColumn: customerIdEnv
+
+		annotation SummarizationSetBy = Automatic
+
+	column sourceIdEnv
+		dataType: string
+		lineageTag: 82291cb1-e1e2-4059-83bd-6c9b2e3a4159
+		summarizeBy: none
+		sourceColumn: sourceIdEnv
+
+		annotation SummarizationSetBy = Automatic
+
+	column contractIdEnv
+		dataType: string
+		lineageTag: 8b1179c4-a393-494c-bb51-a1b6f3bbc3e0
+		summarizeBy: none
+		sourceColumn: contractIdEnv
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column
+		type: calculated
+		lineageTag: 94bb367d-7334-4dab-b433-90ed74c2a022
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	column 'Join contract Id' = GroupedData[environment] & "-" & GroupedData[customerIdEnv] & "-" & GroupedData[productCode] & "-"& GroupedData[contractIdEnv]
+		lineageTag: b212791a-7023-4dda-8cc5-9e7bbc5c6670
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column metricsEntity
+		dataType: string
+		lineageTag: c76fe20d-e603-4a7d-8397-78f206dad42a
+		summarizeBy: none
+		sourceColumn: metricsEntity
+
+		annotation SummarizationSetBy = Automatic
+
+	partition GroupedData = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\diegos\Downloads\Fake Example data (logical scaled trendlines).xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"environment", type text}, {"sourceName", type text}, {"method", type text}, {"metricsUOM", type text}, {"metricsPeriod", type text}, {"customerName", type text}, {"productUOM", type text}, {"SUMvalue", Int64.Type}, {"AVGvalue", Int64.Type}, {"MAXvalue", Int64.Type}, {"productCode", type text}, {"metricsValue", Int64.Type}, {"MINvalue", Int64.Type}, {"contractName", type text}, {"customerIdEnv", type text}, {"sourceIdEnv", type text}, {"contractIdEnv", type text}, {"Column", type any}, {"Join contract Id", type text}, {"metricsEntity", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column", "Join contract Id"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

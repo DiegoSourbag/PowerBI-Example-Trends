@@ -1,0 +1,371 @@
+table measure
+	lineageTag: e3496e9c-9f21-4142-9769-0c0fca540c8e
+
+	measure Daily_Value = ```
+			
+			VAR UOM = FIRSTNONBLANK(CombinedData[productUOM], CombinedData[productUOM])
+			VAR MUOM = FIRSTNONBLANK(CombinedData[metricsUOM], CombinedData[metricsUOM])
+			VAR SOURCENAME = FIRSTNONBLANK(CombinedData[sourceName], CombinedData[sourceName])
+			VAR Registered_Value = MAX(CombinedData[metricsValue])
+			
+			RETURN
+			SWITCH(
+			    SOURCENAME,
+			    "Cloud4 v1 (DC1 - AMS3)", Registered_Value, 
+			    "Cloud4 v2 (DC4 - AMS5)", Registered_Value,
+			    "Cloud4 v2 (DC3 - Groenekan)", Registered_Value,
+			    "VEEAM-HyperV",  Registered_Value / 1024 / 1024 / 1024,
+			    "Hyper-V", 
+			        SWITCH(
+			            UOM,
+			            "TB", 
+			                SWITCH(
+			                    MUOM, 
+			                    "GB", Registered_Value * 1024, 
+			                    Registered_Value
+			                ),
+			            Registered_Value
+			        ),
+			    "MS365 Backup (Wasabi)",
+			        SWITCH(
+			            MUOM,
+			            "B", Registered_Value / 1024 / 1024 / 1024 / 1024,
+			            "TB", Registered_Value,
+			            Registered_Value
+			        ),
+			    "IBM Spectrum Scale",
+			        SWITCH(
+			            UOM,
+			            "TB", Registered_Value / 1024 / 1024,
+			            "GB", Registered_Value / 1024,
+			            Registered_Value
+			        ),
+			    "IBM Spectrum Protect",
+			        SWITCH(
+			            MUOM,
+			            "TB", Registered_Value / 1024 / 1024 / 1024,
+			            "MB", Registered_Value / 1024 / 1024,
+			            "GB", Registered_Value / 1024,
+			            Registered_Value
+			        ),
+			    "PMR", Registered_Value,
+			    "DFLT", Registered_Value,
+			    "Maatwerk", Registered_Value,
+			    "VEEAM Cloud Connect DC4", Registered_Value,
+			    Registered_Value 
+			)
+			
+			```
+		formatString: #,0.00
+		displayFolder: Daily_Values
+		lineageTag: 2372b8e2-8dac-4a16-8ae8-6c18a4641925
+
+	measure Period_selected = SELECTEDVALUE(GroupedData[metricsPeriod])
+		formatString: 0
+		displayFolder: Period_Values
+		lineageTag: 6b3598c0-e91b-4ffc-b547-16a4c236b306
+
+	measure Period_Quantity = ```
+			
+			VAR METHOD = FIRSTNONBLANK('GroupedData'[method], [method])
+			VAR PeriodPrevious = FORMAT(
+			    INT(
+			        IF(
+			            INT(MOD([Period_selected], 100)) = 1,
+			            INT(DIVIDE([Period_selected], 100) - 1) * 100 + 12,
+			            INT(MOD([Period_selected], 100)) - 1 + INT(DIVIDE([Period_selected], 100)) * 100
+			        )
+			    )
+			    , "#")
+			
+			VAR CurrentPeriodValue =
+			    CALCULATE(
+			        MAXX(
+			            FILTER(
+			                GroupedData, 
+			                GroupedData[customerName] = [Period_Customer_selected] &&
+			                GroupedData[metricsPeriod] = [Period_selected]
+			            ),
+			        GroupedData[metricsValue]
+			        )
+			    )
+			
+			    
+			
+			VAR CurrentPeriodValueMin =
+			    CALCULATE(
+			        MINX(
+			            FILTER(
+			                GroupedData,
+			                GroupedData[customerName] = [Period_Customer_selected] &&
+			                GroupedData[metricsPeriod] = [Period_selected]
+			            ),
+			            GroupedData[MINvalue]
+			        )
+			    )
+			
+			VAR PreviousPeriodValue =
+			    IF(
+			        CALCULATE(
+			        MAXX(
+			            FILTER(
+			                GroupedData, 
+			                GroupedData[customerName] = [Period_Customer_selected] &&
+			                GroupedData[metricsPeriod] = PeriodPrevious
+			            ),
+			        GroupedData[metricsValue]
+			        ),
+			        ALL(GroupedData[metricsPeriod])
+			        ) > 0, 
+			        CALCULATE(
+			        MAXX(
+			            FILTER(
+			                GroupedData, 
+			                GroupedData[customerName] = [Period_Customer_selected] &&
+			                GroupedData[metricsPeriod] = PeriodPrevious
+			            ),
+			        GroupedData[metricsValue]
+			        ),
+			        ALL(GroupedData[metricsPeriod])
+			        ),
+			        CurrentPeriodValue
+			        )
+			
+			VAR Quantity =
+			            SWITCH(
+			                METHOD,
+			                "DELTA",
+			                CurrentPeriodValue - PreviousPeriodValue,
+			                CurrentPeriodValue // Default to just the current period value if not "DELTA"
+			            )
+			
+			
+			RETURN
+			    Quantity
+			
+			
+			```
+		displayFolder: Period_Values
+		lineageTag: 3d3bc2fe-0433-4fe9-97d2-74d5d9acc093
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Period_Customer_selected = SELECTEDVALUE('GroupedData'[customerName])
+		displayFolder: Period_Values
+		lineageTag: d0e75b7f-65be-4db2-b9cf-39be8e6aece6
+
+	measure Period_Values = ```
+			
+			VAR UOM = FIRSTNONBLANK(GroupedData[productUOM], GroupedData[productUOM])
+			VAR MUOM = FIRSTNONBLANK(GroupedData[metricsUOM], GroupedData[metricsUOM])
+			VAR SOURCENAME = FIRSTNONBLANK(GroupedData[sourceName], GroupedData[sourceName])
+			VAR Registered_Value = [Period_Quantity]
+			
+			RETURN
+			SWITCH(
+			    SOURCENAME,
+			    "Cloud4 v1 (DC1 - AMS3)", Registered_Value, 
+			    "Cloud4 v2 (DC4 - AMS5)", Registered_Value,
+			    "Cloud4 v2 (DC3 - Groenekan)", Registered_Value,
+			    "VEEAM-HyperV",  Registered_Value / 1024 / 1024 / 1024,
+			    "Hyper-V", 
+			        SWITCH(
+			            UOM,
+			            "TB", 
+			                SWITCH(
+			                    MUOM, 
+			                    "GB", Registered_Value / 1024, 
+			                    Registered_Value
+			                ),
+			            Registered_Value
+			        ),
+			    "MS365 Backup (Wasabi)",
+			        SWITCH(
+			            MUOM,
+			            "B", Registered_Value / 1024 / 1024 / 1024 / 1024,
+			            "TB", Registered_Value,
+			            Registered_Value
+			        ),
+			    "IBM Spectrum Protect",
+			        SWITCH(
+			            MUOM,
+			            "TB", Registered_Value / 1024 / 1024 / 1024,
+			            "MB", Registered_Value / 1024 / 1024,
+			            "GB", Registered_Value / 1024,
+			            Registered_Value
+			        ),
+			    "IBM Spectrum Scale",
+			        SWITCH(
+			            UOM,
+			            "TB", Registered_Value / 1024 / 1024 / 1024 / 1024,
+			            "GB", Registered_Value / 1024 / 1024,
+			            Registered_Value
+			        ),
+			    "PMR", Registered_Value,
+			    "DFLT", Registered_Value,
+			    "Maatwerk", Registered_Value,
+			    "VEEAM Cloud Connect DC4", Registered_Value,
+			    Registered_Value 
+			)
+			```
+		formatString: #,0.00
+		displayFolder: Period_Values
+		lineageTag: e86a9bf7-76ea-4b3b-b090-d0c579b114c7
+
+	measure Period_Total_Value = ```
+			
+			    SUMX(
+			        SUMMARIZE(
+			            GroupedData,
+			            GroupedData[customerName], 
+			            GroupedData[metricsPeriod], 
+			            GroupedData[productCode],
+			            "Quantity", [Period_Values]
+			        ),
+			        [Quantity])
+			```
+		displayFolder: Period_Values
+		lineageTag: a6ecb87c-bb99-4d94-84e4-d049078caa20
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Daily_Total_Value = ```
+			
+			    SUMX(
+			        ADDCOLUMNS(
+			            SUMMARIZE(
+			                CombinedData,
+			                CombinedData[customerName], 
+			                CombinedData[Date], 
+			                CombinedData[productCode]
+			            ),
+			            "DailyQuantity", [Daily_Value]
+			        ),
+			        [DailyQuantity]
+			    )
+			
+			```
+		displayFolder: Daily_Values
+		lineageTag: 9af778f4-3def-4eab-9108-f07277502ad1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Daily_Selected_SKU =
+			
+			VAR BasicCount = CALCULATE(
+			    COUNTROWS(VALUES(CombinedData[productCode])))
+			
+			RETURN
+			IF(BasicCount > 1, "Multiple", SELECTEDVALUE(CombinedData[productCode])
+			)
+		displayFolder: Daily_Values
+		lineageTag: 1b1ca561-bb1e-44d0-931f-8477d73d36d1
+
+	measure Daily_Selected_SKU_Beschrijving =
+			
+			VAR SKU = [Daily_Selected_SKU]
+			
+			RETURN
+			SWITCH(SKU, "Multiple", "", "Blank", "",
+			        LOOKUPVALUE(Products[description],Products[productCode],SKU))
+		displayFolder: Daily_Values
+		lineageTag: ec4b4110-51a3-45b5-b215-a3d961f895ef
+
+	measure Daily_Selected_UOM =
+			
+			VAR SKU = [Daily_Selected_SKU]
+			
+			RETURN
+			SWITCH(SKU, "Multiple", "", "Blank", "",
+			        LOOKUPVALUE(Products[uom],Products[productCode],SKU))
+		displayFolder: Daily_Values
+		lineageTag: 63f6f94b-f0b3-4906-8cbe-47be9b64d7fd
+
+	measure Daily_Selected_Customer =
+			
+			VAR BasicCount = CALCULATE(
+			    COUNTROWS(VALUES(CombinedData[customerIdEnv])))
+			
+			RETURN
+			IF(BasicCount > 1, "Multiple", SELECTEDVALUE(CombinedData[customerName])
+			)
+		displayFolder: Daily_Values
+		lineageTag: a565fd02-9f59-47e9-af7e-575a91bc2c25
+
+	measure Period_Selected_Customer =
+			
+			VAR BasicCount = CALCULATE(
+			    COUNTROWS(VALUES(GroupedData[customerIdEnv])))
+			
+			RETURN
+			IF(BasicCount > 1, "Selecteer cell in linker tabel", SELECTEDVALUE(GroupedData[customerName])
+			)
+		displayFolder: Period_Values
+		lineageTag: 9ae255e9-f2fe-4df6-96bd-32a8b28350ac
+
+	measure Period_Selected_SKU =
+			
+			VAR BasicCount = CALCULATE(
+			    COUNTROWS(VALUES(GroupedData[productCode])))
+			
+			RETURN
+			IF(BasicCount > 1, "Multiple", SELECTEDVALUE(GroupedData[productCode])
+			)
+		displayFolder: Period_Values
+		lineageTag: 7b8152b6-ba3f-44dd-b627-a0e6c78f2d59
+
+	measure Period_Selected_SKU_Beschrijving =
+			
+			VAR SKU = [Period_Selected_SKU]
+			
+			RETURN
+			SWITCH(SKU, "Multiple", "", "Blank", "",
+			        LOOKUPVALUE(Products[description],Products[productCode],SKU))
+		displayFolder: Period_Values
+		lineageTag: 29f22563-e581-4a96-a8c9-0b001c6d07ec
+
+	measure Period_Selected_UOM =
+			
+			VAR SKU = [Period_Selected_SKU]
+			
+			RETURN
+			SWITCH(SKU, "Multiple", "", "Blank", "",
+			        LOOKUPVALUE(GroupedData[productUOM],GroupedData[productCode],SKU))
+		displayFolder: Period_Values
+		lineageTag: b546999a-06a7-4feb-93df-230d555433d3
+
+	measure ShowTable = ```
+			
+			IF(
+			    ISFILTERED(GroupedData[customerName]), 
+			    1, 
+			    0
+			)
+			
+			```
+		formatString: 0
+		displayFolder: Period_Values
+		lineageTag: a2e6bf96-3936-47b0-999c-e43f17cb31da
+
+	measure Period_Selected_Entity =
+			
+			VAR SKU = [Period_Selected_SKU]
+			
+			RETURN
+			SWITCH(SKU, "Multiple", "", "Blank", "",
+			        LOOKUPVALUE(GroupedData[metricsEntity],GroupedData[productCode],SKU))
+		displayFolder: Period_Values
+		lineageTag: 485c0d30-445c-4689-846f-3e4bd7b30c13
+
+	partition measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

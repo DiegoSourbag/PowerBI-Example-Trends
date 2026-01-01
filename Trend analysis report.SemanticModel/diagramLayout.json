@@ -1,0 +1,89 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 153.06287310318774,
+        "y": 460.60586000000052
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2055.9454836737386,
+            "y": 332.62027944207114
+          },
+          "nodeIndex": "Environment",
+          "nodeLineageTag": "92acf410-efd1-4c83-96da-639dd1785e0f",
+          "size": {
+            "height": 72,
+            "width": 234
+          },
+          "zIndex": 1,
+          "expandedHeight": 145
+        },
+        {
+          "location": {
+            "x": 817.08990779988471,
+            "y": 61.118854500000047
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "7170ef31-4715-46b5-8b26-69b103771934",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1695.8726296502714,
+            "y": 1015.3428510422326
+          },
+          "nodeIndex": "Period table",
+          "nodeLineageTag": "c94291f8-b3ac-4c89-871f-333c889ead16",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 5,
+          "expandedHeight": 248
+        },
+        {
+          "location": {
+            "x": 556.8874343137503,
+            "y": 1421.3490471586165
+          },
+          "nodeIndex": "GroupedData",
+          "nodeLineageTag": "c11db934-ba78-46af-9fde-1ae88bf74a91",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 2075.6739766402025,
+            "y": 506.11875959023462
+          },
+          "nodeIndex": "measure",
+          "nodeLineageTag": "e3496e9c-9f21-4142-9769-0c0fca540c8e",
+          "size": {
+            "height": 236.47731584045624,
+            "width": 234
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377677,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

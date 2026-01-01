@@ -1,0 +1,17 @@
+table Environment
+	lineageTag: 92acf410-efd1-4c83-96da-639dd1785e0f
+
+	column Environment
+		lineageTag: 4f4317cc-a272-401d-ae8e-9483eded3367
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Environment]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Environment = calculated
+		mode: import
+		source = Union (Row("Environment", "acc"), Row("Environment", "prd"), Row("Environment", "dev"))
+
+	annotation PBI_Id = 94d83360d61748cd8e0faec62ae2991c
+
